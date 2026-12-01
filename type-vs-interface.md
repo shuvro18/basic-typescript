@@ -16,3 +16,48 @@ Here’s a simple rule many developers follow:
 In modern TypeScript the two are often interchangeable for simple objects. Many teams just pick one style and stick with it. The real difference only matters when you need merging (interface) or advanced type features (type).
 
 Choose the one that best fits what you’re trying to model.
+
+
+Here are some examples:
+
+**Declaration Merging** (`interface` **Only**)
+You can declare the same `interface` more than once, and TypeScript merges the properties together. Doing this with `type` causes a duplicate identifier error.
+
+```ts
+interface User {
+  id: number;
+  name: string;
+}
+
+// Merged automatically with the User interface above
+interface User {
+  email: string;
+}
+
+const user: User = {
+  id: 1,
+  name: "Amina",
+  email: "amina@example.com",
+};
+```
+
+**Extending Object Shapes**
+Both `interface` and `type` can build on existing structures, though `interface` uses `extends` and `type` uses intersection (`&`)
+
+```ts
+interface BaseEntity {
+  id: string;
+  createdAt: Date;
+}
+
+interface Article extends BaseEntity {
+  title: string;
+  published: boolean;
+}
+
+type AdminBadge = {
+  role: "admin";
+};
+
+type AdminArticle = Article & AdminBadge;
+```

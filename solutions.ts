@@ -27,7 +27,7 @@ const processInput = (value: Value) => {
 const formatCoordinate = (
   value: readonly [latitude: number, longitude: number, locationName: string],
 ) => {
-  return `"Location: ${value[2]} (${value[0]}, ${value[1]})"`;
+  return `Location: ${value[2]} (${value[0]}, ${value[1]})`;
 };
 
 
@@ -77,7 +77,7 @@ class Employee {
   ) {}
 
   getDetails() {
-    return `"Employee: ${this.name}, Base Salary: ${this.baseSalary}"`;
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
   }
 }
 

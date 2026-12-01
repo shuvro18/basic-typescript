@@ -8,6 +8,7 @@ Here are three practical ways to narrow types:
 
 ### 1. Using `typeof`
 The `typeof` operator is perfect for checking primitive types like `string`, `number`, or `boolean`.
+so here value can be either string or number. if the value is a string 
 
 ```ts
 function printValue(value: string | number) {
@@ -59,3 +60,5 @@ function move(vehicle: Car | Boat) {
   }
 }
 ```
+
+Type narrowing bridges the gap between JavaScript’s dynamic runtime behavior and TypeScript’s static type safety. Instead of forcing types with as assertions (which bypass compiler checks and hide bugs), rely on typeof, in, discriminated unions, and custom type predicates so the compiler can verify your logic automatically.
