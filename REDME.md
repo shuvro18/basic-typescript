@@ -8,7 +8,7 @@ A collection of clean, type-safe TypeScript utility functions, interfaces, gener
 
 This repository demonstrates core and intermediate TypeScript concepts through practical, self-contained functions and classes:
 
-- Default parameters & type annotations
+- Default parameters & type annotations 
 - Union types & `typeof` type narrowing
 - Readonly labeled tuples
 - Generic functions & `keyof` constraints
